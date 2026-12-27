@@ -109,13 +109,21 @@
     const menu = document.querySelector('[data-mobile-menu]');
     const toggle = document.querySelector('[data-menu-toggle]');
     if (menu && toggle) {
-      toggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('is-open');
+      const setMenuOpen = open => {
+        menu.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      };
+
+      toggle.addEventListener('click', () => {
+        const open = !menu.classList.contains('is-open');
+        setMenuOpen(open);
         open ? SoundManager.open() : SoundManager.close();
       });
-      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('is-open')));
+
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        setMenuOpen(false);
+      }));
     }
 
     // General click feedback, excluding carousel cards (handled by modal) and sound toggle (handled above).
